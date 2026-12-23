@@ -38,9 +38,7 @@ header {
   gap: 2rem;
   padding: 2.5rem var(--inset);
   border-bottom: 1px solid #e3ebf7;
-  background:
-    url("flight.svg") right center / 29% auto no-repeat,
-    linear-gradient(110deg, #fdfefe 5%, #f4f8ff 55%, #e4efff);
+  background: linear-gradient(110deg, #fdfefe 5%, #f4f8ff 55%, #e4efff);
 }
 
 .portrait {
@@ -103,7 +101,7 @@ li svg {
 footer { color: #66758d; font-size: .8125rem; text-align: center; margin-top: 1.5rem; }
 
 @media (max-width: 55rem) {
-  header { gap: 1.25rem; background-size: 22% auto, auto; background-position: right top, center; }
+  header { gap: 1.25rem; }
   .portrait { width: 7.5rem; height: 7.5rem; }
 }
 
@@ -119,7 +117,6 @@ footer { color: #66758d; font-size: .8125rem; text-align: center; margin-top: 1.
     text-align: center;
     gap: .875rem;
     padding: 1.75rem .625rem 1rem;
-    background-size: 28% auto, auto;
   }
   h1 { font-size: 1.875rem; }
   h1 span { font-size: 1rem; margin-left: .2rem; }
