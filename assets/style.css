@@ -50,7 +50,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   background: rgba(52, 58, 64, .95);
 }
 
-nav, #links, footer .container {
+nav, #links {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -72,7 +72,7 @@ nav a:hover, nav a[aria-current], .brand { color: white; text-decoration: none; 
   cursor: pointer;
 }
 
-#menu img, h2 img, footer img {
+#menu img, h2 img {
   height: 1em;
   vertical-align: -.12em;
   margin-right: .22em;
@@ -132,7 +132,6 @@ footer {
   background: white;
   font-size: .8rem;
 }
-footer .container { gap: .5rem; flex-wrap: wrap; }
 
 @media (min-width: 576px) {
   #menu { display: none; }
