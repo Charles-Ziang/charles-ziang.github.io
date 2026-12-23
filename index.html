@@ -6,11 +6,66 @@
   <title>Ziang Zhang · 张子昂</title>
   <meta name="description" content="Ziang Zhang (张子昂), an undergraduate at Jiangnan University and research intern at JNCSNLP. Interests include affective computing, LLM post-training, and reinforcement learning.">
   <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=0c5f429">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Resolve the saved choice before the page paints.
+    const themeKey = 'ziang-homepage-theme';
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    let preference = 'system';
+
+    function applyTheme(value) {
+      preference = value === 'light' || value === 'dark' ? value : 'system';
+      root.dataset.theme = preference === 'system'
+        ? (systemDark.matches ? 'dark' : 'light')
+        : preference;
+    }
+
+    try {
+      applyTheme(localStorage.getItem(themeKey));
+    } catch {
+      applyTheme('system');
+    }
+    systemDark.addEventListener('change', () => {
+      if (preference === 'system') applyTheme('system');
+    });
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v=themes-1">
 </head>
 <body>
   <main>
     <header>
+      <div class="theme" hidden>
+        <button type="button" id="theme-toggle" aria-label="Choose theme" aria-expanded="false" aria-controls="theme-options">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#system-icon"/></svg>
+        </button>
+        <div id="theme-options" role="group" aria-label="Theme" hidden>
+          <button type="button" value="system">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g id="system-icon">
+                <rect x="2" y="4" width="20" height="13" rx="2"/>
+                <path d="M12 17v4m-4 0h8"/>
+              </g>
+            </svg>
+            System
+          </button>
+          <button type="button" value="light">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g id="light-icon">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+              </g>
+            </svg>
+            Light
+          </button>
+          <button type="button" value="dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path id="dark-icon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+            </svg>
+            Dark
+          </button>
+        </div>
+      </div>
       <img class="portrait" src="assets/portrait.jpg" alt="Ziang Zhang’s avatar" width="1099" height="1600">
       <div class="profile">
         <h1>Ziang Zhang <span lang="zh-CN">张子昂</span></h1>
@@ -64,5 +119,63 @@
     </div>
   </main>
   <footer>Last updated <time datetime="2026-12">Dec 2026</time></footer>
+  <script>
+    const theme = document.querySelector('.theme');
+    const toggle = document.getElementById('theme-toggle');
+    const options = document.getElementById('theme-options');
+
+    function updatePicker() {
+      for (const button of options.querySelectorAll('button')) {
+        const selected = button.value === preference;
+        button.setAttribute('aria-pressed', String(selected));
+        if (selected) {
+          toggle.title = 'Theme: ' + button.textContent.trim();
+          toggle.setAttribute('aria-label', toggle.title + '. Choose theme');
+          toggle.querySelector('use').setAttribute('href', '#' + preference + '-icon');
+        }
+      }
+    }
+
+    function setOpen(open) {
+      options.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', () => setOpen(options.hidden));
+    options.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      applyTheme(button.value);
+      updatePicker();
+      setOpen(false);
+      toggle.focus({ preventScroll: true });
+      try {
+        if (preference === 'system') localStorage.removeItem(themeKey);
+        else localStorage.setItem(themeKey, preference);
+      } catch {
+        // The current tab can still change themes when storage is blocked.
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!theme.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('focusin', event => {
+      if (!theme.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !options.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === themeKey || event.key === null) {
+        applyTheme(event.newValue);
+        updatePicker();
+      }
+    });
+    updatePicker();
+    theme.hidden = false;
+  </script>
 </body>
 </html>
