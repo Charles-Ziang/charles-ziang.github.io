@@ -11,17 +11,6 @@ I’m an undergraduate at [Jiangnan University](https://english.jiangnan.edu.cn/
 [![Desktop and mobile views of Ziang Zhang’s academic homepage](.github/homepage.png)](https://charles-ziang.github.io/)
 
 <details>
-<summary><strong>About the site</strong></summary>
-
-The homepage is a single HTML page with local fonts, icons, and a small script for the mobile menu. To preview it offline, download the repository and open `index.html` in a browser.
-
-- [index.html](index.html) contains the profile, research interests, and contact links.
-- [assets/style.css](assets/style.css) controls the typography and responsive layout.
-- [GitHub Pages](https://docs.github.com/en/pages) publishes the site from the root of `main`.
-
-</details>
-
-<details>
 <summary><strong>Credits and licenses</strong></summary>
 
 The layout draws inspiration from [Yujiao Shen’s homepage](https://yujiaoshen.github.io/) and Shitong Luo’s [academic-homepage](https://github.com/luost26/academic-homepage) ([MIT](assets/licenses/academic-homepage-MIT.txt)).

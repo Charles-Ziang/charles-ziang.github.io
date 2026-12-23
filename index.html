@@ -3,115 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Homepage - Ziang Zhang</title>
-  <meta name="description" content="Ziang Zhang (张子昂), an undergraduate at Jiangnan University interested in affective computing, large language model post-training, and reinforcement learning.">
-  <link rel="icon" href="assets/portrait.jpg">
+  <title>Ziang Zhang · 张子昂</title>
+  <meta name="description" content="Ziang Zhang (张子昂), an undergraduate at Jiangnan University and research intern at JNCSNLP. Interests include affective computing, LLM post-training, and reinforcement learning.">
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body id="home">
-  <header class="topbar">
-    <nav class="container" aria-label="Main">
-      <a class="brand" href="#home">Ziang Zhang</a>
-      <button type="button" id="menu" aria-controls="links" aria-expanded="false" hidden>
-        <img src="assets/icons/map.svg" alt=""> Menu
-      </button>
-      <div id="links">
-        <a href="#home" aria-current="page">Home</a>
-        <a href="https://github.com/Charles-Ziang">GitHub</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="container">
-    <aside class="card profile" aria-label="Profile">
+<body>
+  <main>
+    <header>
       <img class="portrait" src="assets/portrait.jpg" alt="Ziang Zhang’s avatar" width="1099" height="1600">
-      <h1>Ziang Zhang</h1>
-      <div>Undergraduate Student</div>
-      <div>Research Intern, JNCSNLP</div>
-      <div>Jiangnan University, Wuxi, China</div>
-      <a class="email" href="mailto:charlestonyzhang@gmail.com">charlestonyzhang@gmail.com</a>
-      <div class="social">
-        <a href="mailto:charlestonyzhang@gmail.com" aria-label="Email Ziang Zhang" title="Email · charlestonyzhang@gmail.com">
-          <img src="assets/icons/email.svg" width="24" height="24" alt="">
-        </a>
-        <a href="https://github.com/Charles-Ziang" aria-label="Ziang Zhang on GitHub" title="GitHub · Charles-Ziang">
-          <img src="assets/icons/github.svg" width="24" height="24" alt="">
-        </a>
+      <div class="profile">
+        <h1>Ziang Zhang <span lang="zh-CN">张子昂</span></h1>
+        <p>Jiangnan University <span class="dot">·</span> Wuxi, China</p>
+        <div class="contact">
+          <a href="mailto:charlestonyzhang@gmail.com">
+            <img src="assets/icons/email.svg" alt="" width="19" height="19">
+            charlestonyzhang@gmail.com
+          </a>
+          <a href="https://github.com/Charles-Ziang">
+            <img src="assets/icons/github.svg" alt="" width="18" height="18">
+            GitHub
+          </a>
+        </div>
       </div>
-    </aside>
+    </header>
 
-    <div class="sections">
-      <section class="card about">
+    <div class="content">
+      <section>
         <h2>About Me</h2>
-        <p>Hi! I’m Ziang Zhang (<span lang="zh-CN">张子昂</span>), an undergraduate at
-          <a href="https://english.jiangnan.edu.cn/">Jiangnan University</a> in Wuxi, China.
+        <p>Hi! I’m Ziang, an undergraduate at <a href="https://english.jiangnan.edu.cn/">Jiangnan University</a>.
           I’m currently a research intern at <a href="https://github.com/jncsnlp">JNCSNLP</a>,
           advised by <a href="https://iip.nju.edu.cn/index.php/Luhy">Prof. Heng-Yang Lu</a> and Prof. Xianbing Zhao.</p>
       </section>
 
-      <section class="card">
-        <h2><img src="assets/icons/graduation-cap.svg" alt="">Education</h2>
-        <div class="details">
-          <div class="entry">
-            <div>
-              <a href="https://english.jiangnan.edu.cn/">Jiangnan University</a>
-              <div class="muted">Undergraduate student</div>
-            </div>
-            <em>Wuxi, China</em>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2><img src="assets/icons/book-open.svg" alt="">Research Experience</h2>
-        <div class="details">
-          <div class="entry">
-            <div>
-              <a href="https://github.com/jncsnlp">JNCSNLP</a> · Jiangnan University
-              <div class="muted">Research Intern</div>
-            </div>
-            <em>Present</em>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2><img src="assets/icons/flask.svg" alt="">Research Interests</h2>
-        <ul class="details">
-          <li class="entry">Affective Computing</li>
-          <li class="entry">Post-Training for Large Language Models</li>
-          <li class="entry">Reinforcement Learning</li>
+      <section>
+        <h2>Research Interests</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21 3.8 13a6 6 0 0 1 8.2-8.7A6 6 0 0 1 20.2 13Z"/>
+              <path d="M2 11h5l2-3 3 7 2-4h8"/>
+            </svg>
+            Affective Computing
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5M2 17l10 5 10-5"/>
+            </svg>
+            <span><abbr title="Large Language Model">LLM</abbr> Post-Training</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10a9 9 0 0 1 15-4l2.5 2.5M21 14a9 9 0 0 1-15 4l-2.5-2.5M20.5 3v5.5H15M3.5 21v-5.5H9"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+            Reinforcement Learning
+          </li>
         </ul>
       </section>
     </div>
   </main>
-
-  <footer>
-    <div class="container">
-      <em>Last updated: <time datetime="2026-12">Dec 2026</time></em>
-    </div>
-  </footer>
-
-  <script>
-    const menu = document.getElementById('menu');
-    const links = document.getElementById('links');
-    menu.hidden = false;
-    function setOpen(open) {
-      menu.setAttribute('aria-expanded', String(open));
-    }
-    menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
-    document.addEventListener('click', event => {
-      if (!menu.contains(event.target)) setOpen(false);
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        menu.focus();
-      }
-    });
-    links.addEventListener('focusout', event => {
-      if (!links.contains(event.relatedTarget) && event.relatedTarget !== menu) setOpen(false);
-    });
-  </script>
+  <footer>Last updated <time datetime="2026-12">Dec 2026</time></footer>
 </body>
 </html>
