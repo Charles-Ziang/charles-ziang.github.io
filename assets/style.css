@@ -17,7 +17,6 @@
   color-scheme: light;
   --canvas: #f4f7fb;
   --card: #fff;
-  --header: linear-gradient(110deg, #fdfefe 5%, #f4f8ff 55%, #e4efff);
   --border: #e1e8f2;
   --rule: #e8edf4;
   --heading: #172842;
@@ -36,7 +35,6 @@
   color-scheme: dark;
   --canvas: #0d1420;
   --card: #161f2e;
-  --header: linear-gradient(110deg, #192437 5%, #192a42 55%, #1c3559);
   --border: #2d3e55;
   --rule: #2b3b51;
   --heading: #f1f5ff;
@@ -72,13 +70,25 @@ main {
 
 header {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 2rem;
   padding: 2.5rem var(--inset);
   border-bottom: 1px solid var(--border);
-  background: var(--header);
+  background: linear-gradient(110deg, #fdfefe 5%, #f4f8ff 55%, #e4efff);
 }
+
+/* Fade between the two gradients without fading the portrait or text. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, #192437 5%, #192a42 55%, #1c3559);
+  opacity: 0;
+}
+[data-theme="dark"] header::before { opacity: 1; }
 
 .theme { position: absolute; top: 1rem; right: 1rem; z-index: 1; }
 .theme button {
@@ -177,9 +187,8 @@ h2 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: .875rem; }
 section + section { border-top: 1px solid var(--rule); margin-top: 1.875rem; padding-top: 1.875rem; }
 ul {
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .8rem 1.25rem;
   list-style: none;
   font-size: 1rem;
@@ -187,6 +196,7 @@ ul {
 li { display: flex; align-items: center; gap: .65rem; }
 abbr[title] { text-decoration: none; }
 li svg {
+  flex-shrink: 0;
   width: 1.35rem;
   height: 1.35rem;
   fill: none;
@@ -197,13 +207,23 @@ li svg {
 }
 footer { color: var(--muted); font-size: .8125rem; text-align: center; margin-top: 1.5rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  body, main, header, header::before, .portrait, h1, h1 span, h2, .profile p,
+  .theme button, #theme-options, a, .contact img, section, li svg, footer {
+    transition-property: background-color, color, border-color, box-shadow, opacity,
+                         stroke, filter, text-decoration-color;
+    transition-duration: 280ms;
+    transition-timing-function: ease-in-out;
+  }
+}
+
 @media (max-width: 55rem) {
   header { gap: 1.25rem; }
   .portrait { width: 7.5rem; height: 7.5rem; }
 }
 
-@media (max-width: 46rem) {
-  ul { flex-direction: column; }
+@media (max-width: 36rem) {
+  ul { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 42rem) {

@@ -6,7 +6,7 @@
   <a href="mailto:charlestonyzhang@gmail.com">Email me</a>
 </p>
 
-I’m an undergraduate at [Jiangnan University](https://english.jiangnan.edu.cn/) and a research intern with JNCSNLP. My research interests include affective computing, post-training for large language models, and reinforcement learning.
+I’m an undergraduate at [Jiangnan University](https://english.jiangnan.edu.cn/) and a research intern with JNCSNLP. My research interests include multimodal learning, affective computing, post-training for large language models, and reinforcement learning.
 
 [![Desktop and mobile views of Ziang Zhang’s academic homepage](.github/homepage.png)](https://charles-ziang.github.io/)
 
